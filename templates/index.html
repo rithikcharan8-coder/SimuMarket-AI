@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimuMarket AI — Bharat Pre-Launch Campaign War-Room & Growth Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0B1120; color: #F8FAFC; }
+    .glass { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .tab-btn.active { background: linear-gradient(135deg, #2563EB, #0D9488); color: #fff; font-weight: 600; }
+    .badge-hot { background: rgba(16,185,129,0.18); color: #34D399; border: 1px solid rgba(16,185,129,0.35); }
+    .badge-warm { background: rgba(245,158,11,0.18); color: #FBBF24; border: 1px solid rgba(245,158,11,0.35); }
+    .badge-cold { background: rgba(239,68,68,0.18); color: #F87171; border: 1px solid rgba(239,68,68,0.35); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Sidebar -->
+  <aside class="w-full md:w-64 bg-slate-950 border-b md:border-b-0 md:border-r border-slate-800 p-4 flex flex-col justify-between shrink-0">
+    <div>
+      <div class="flex items-center gap-3 mb-6 px-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center font-black text-white shadow-lg">SM</div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight text-white leading-tight">SimuMarket AI</h1>
+          <p class="text-[11px] text-teal-400 font-medium">Bharat Buyer Swarm v1.0</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5" id="nav-tabs">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn active w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">Overview Dashboard</button>
+        <button onclick="switchTab('warroom')" data-tab="warroom" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">Campaign War-Room</button>
+        <button onclick="switchTab('battle')" data-tab="battle" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">A/B Battle Mode</button>
+        <button onclick="switchTab('leads')" data-tab="leads" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">Leads & Follow-Up AI</button>
+        <button onclick="switchTab('planner')" data-tab="planner" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">7-Day Content Planner</button>
+        <button onclick="switchTab('ml')" data-tab="ml" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">ML Model & TFI Insights</button>
+      </nav>
+    </div>
+
+    <div class="mt-6 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400">
+      <div class="text-teal-400 font-semibold mb-1">Hybrid Engine Active</div>
+      <div>Scikit-Learn ML + Gemini Multimodal Swarm</div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 p-4 md:p-7 overflow-y-auto">
+
+    <!-- TAB 1: OVERVIEW DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Executive Growth & Revenue Protection Dashboard</h2>
+          
