@@ -1,7 +1,7 @@
 # SimuMarket AI — Pre-Launch Campaign War-Room & Bharat Growth Engine
 
 Problem Statement 02: AI-Powered Business Growth & Marketing Automation Platform
-SimuMarket AI helps Indian SMBs, D2C brands, clinics, and coaching centers stress-test their marketing campaigns, pricing, and posters before spending ad budget by simulating reactions across 6 Regional Indian Buyer Twins (Tier-1, Tier-2, and Tier-3 personas). It combines trained Scikit-Learn ML models with Google Gemini Multimodal AI to quantify buyer friction via a custom Bharat Trust-Friction Index (TFI), run pre-launch A/B Campaign Battles, score ghosted leads, and generate vernacular (Tanglish / Hinglish / English) follow-ups and 7-day content calendars.
+SimuMarket AI helps Indian SMBs, D2C brands, clinics, and coaching centers stress-test their marketing campaigns, pricing, and posters before spending ad budget by simulating reactions across 6 Regional Indian Buyer Twins (Tier-1, Tier-2, and Tier-3 personas). It combines trained Scikit-Learn ML models with Google Gemini Multimodal AI to quantify buyer friction via a custom Bharat Trust-Friction Index (TFI), run pre-launch A/B Campaign Battles, score ghosted leads, and generate vernacular (Tamil / Hindi / English) follow-ups and 7-day content calendars.
 
 
 Key Features
