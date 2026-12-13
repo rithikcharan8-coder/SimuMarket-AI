@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimuMarket AI — Bharat Pre-Launch Campaign War-Room & Growth Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0B1120; color: #F8FAFC; }
+    .glass { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .tab-btn.active { background: linear-gradient(135deg, #2563EB, #0D9488); color: #fff; font-weight: 600; }
+    .badge-hot { background: rgba(16,185,129,0.18); color: #34D399; border: 1px solid rgba(16,185,129,0.35); }
+    .badge-warm { background: rgba(245,158,11,0.18); color: #FBBF24; border: 1px solid rgba(245,158,11,0.35); }
+    .badge-cold { background: rgba(239,68,68,0.18); color: #F87171; border: 1px solid rgba(239,68,68,0.35); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Sidebar -->
+  <aside class="w-full md:w-64 bg-slate-950 border-b md:border-b-0 md:border-r border-slate-800 p-4 flex flex-col justify-between shrink-0">
+    <div>
+      <div class="flex items-center gap-3 mb-6 px-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center font-black text-white shadow-lg">SM</div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight text-white leading-tight">SimuMarket AI</h1>
+          <p class="text-[11px] text-teal-400 font-medium">Bharat Buyer Swarm v1.0</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5" id="nav-tabs">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn active w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">Overview Dashboard</button>
+        <button onclick="switchTab('warroom')" data-tab="warroom" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">Campaign War-Room</button>
+        <button onclick="switchTab('battle')" data-tab="battle" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">A/B Battle Mode</button>
+        <button onclick="switchTab('leads')" data-tab="leads" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">Leads & Follow-Up AI</button>
+        <button onclick="switchTab('planner')" data-tab="planner" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">7-Day Content Planner</button>
+        <button onclick="switchTab('ml')" data-tab="ml" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800/70 transition">ML Model & TFI Insights</button>
+      </nav>
+    </div>
+
+    <div class="mt-6 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400">
+      <div class="text-teal-400 font-semibold mb-1">Hybrid Engine Active</div>
+      <div>Scikit-Learn ML + Gemini Multimodal Swarm</div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 p-4 md:p-7 overflow-y-auto">
+
+    <!-- TAB 1: OVERVIEW DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Executive Growth & Revenue Protection Dashboard</h2>
+          <p class="text-sm text-slate-400">Pre-launch ad waste prevention + Ghosted lead recovery metrics across Indian SMB markets.</p>
+        </div>
+        <button onclick="switchTab('warroom')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white shadow">
+          + New Swarm Simulation
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-2xl p-5">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Projected Ad Spend Saved</div>
+          <div id="kpi-saved" class="text-2xl font-extrabold text-emerald-400 mt-1">₹0</div>
+          <div class="text-xs text-slate-400 mt-1">Across pre-launch simulations</div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Avg. TFI Friction Drop</div>
+          <div id="kpi-tfi-drop" class="text-2xl font-extrabold text-blue-400 mt-1">0 pts</div>
+          <div class="text-xs text-slate-400 mt-1">After Self-Healing Rewrite</div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Stuck Lead Pipeline</div>
+          <div id="kpi-stuck" class="text-2xl font-extrabold text-amber-400 mt-1">₹0</div>
+          <div class="text-xs text-slate-400 mt-1">Ghosted / Unconverted leads</div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Recoverable Revenue</div>
+          <div id="kpi-recoverable" class="text-2xl font-extrabold text-teal-400 mt-1">₹0</div>
+          <div class="text-xs text-slate-400 mt-1">Via Vernacular Follow-Ups</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl p-5 lg:col-span-2">
+          <h3 class="font-semibold text-white mb-3">Before vs After Bharat Trust-Friction Index (TFI)</h3>
+          <canvas id="tfiHistoryChart" height="120"></canvas>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <h3 class="font-semibold text-white mb-3">Lead Drop-Off Objections</h3>
+          <canvas id="objectionChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 overflow-x-auto">
+        <h3 class="font-semibold text-white mb-3">Recent Pre-Launch Campaign Simulations</h3>
+        <table class="w-full text-sm text-left text-slate-300">
+          <thead class="text-xs uppercase text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-2 pr-4">Campaign</th>
+              <th class="py-2 pr-4">Industry / Tier</th>
+              <th class="py-2 pr-4">TFI (Before → After)</th>
+              <th class="py-2 pr-4">Conv. Lift</th>
+              <th class="py-2">Budget Saved</th>
+            </tr>
+          </thead>
+          <tbody id="recent-sims-body" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: CAMPAIGN WAR-ROOM -->
+    <section id="tab-warroom" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Pre-Launch Campaign War-Room (6 Bharat Buyer Twins)</h2>
+        <p class="text-sm text-slate-400">Stress-test your ad copy, ₹ price, and poster image before spending ₹1 on ads.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <form id="sim-form" class="glass rounded-2xl p-5 lg:col-span-5 space-y-3.5">
+          <div>
+            <label class="text-xs text-slate-400">Campaign Title</label>
+            <input name="title" value="Pongal Special Cotton Kurta Launch" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" required />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-slate-400">Industry</label>
+              <select name="industry" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                <option>D2C Apparel</option>
+                <option>EdTech & Coaching</option>
+                <option>Local Clinic</option>
+                <option>Real Estate</option>
+                <option>Electronics & Gadgets</option>
+                <option>Home Food & Organic</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Target Market Tier</label>
+              <select name="target_tier" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                <option>Tier-2 City</option>
+                <option>Tier-3 Town</option>
+                <option>Tier-1 Metro</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-slate-400">Language Style</label>
+              <select name="language_style" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                <option>Tanglish</option>
+                <option>Hinglish</option>
+                <option>English</option>
+                <option>Regional Native</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Channel</label>
+              <select name="channel" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                <option>Instagram Reels</option>
+                <option>WhatsApp Broadcast</option>
+                <option>Meta Feed Ad</option>
+                <option>Google Search</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="text-xs text-slate-400">Price (₹)</label>
+              <input name="price_inr" type="number" value="2499" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Discount (%)</label>
+              <input name="discount_pct" type="number" value="50" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Ad Budget (₹)</label>
+              <input name="budget_inr" type="number" value="40000" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Draft Ad Copy / Offer Pitch</label>
+            <textarea name="ad_copy" rows="3" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">HURRY!! Limited stock ONLY TODAY!! Flat 50% OFF on premium festive kurtas. DM for price and pay via UPI fast!!!</textarea>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-slate-300 pt-1">
+            <label class="flex items-center gap-1.5"><input type="checkbox" name="has_cod" /> Cash on Delivery</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" name="has_emi" /> EMI / Split-Pay</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" name="has_social_proof" /> Reviews / Proof</label>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Optional: Upload Ad Poster / Flyer (Multimodal Critique)</label>
+            <input type="file" name="poster" accept="image/*" class="w-full mt-1 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-teal-300" />
+          </div>
+          <button type="submit" id="sim-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-teal-500 hover:opacity-95 font-semibold text-sm text-white shadow-lg">
+            Run 6-Persona Bharat Swarm Simulation
+          </button>
+        </form>
+
+        <!-- Swarm Output -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="sim-empty" class="glass rounded-2xl p-10 text-center text-slate-400">
+            Click <strong class="text-white">Run 6-Persona Bharat Swarm Simulation</strong> to see live buyer reactions, Trust-Friction Index (TFI), and the Self-Healing campaign rewrite.
+          </div>
+
+          <div id="sim-results" class="hidden space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="glass rounded-xl p-3.5">
+                <div class="text-[11px] text-slate-400">Bharat TFI Score</div>
+                <div id="res-tfi" class="text-xl font-extrabold text-rose-400 mt-0.5">--</div>
+                <div id="res-risk" class="text-[11px] text-slate-400">--</div>
+              </div>
+              <div class="glass rounded-xl p-3.5">
+                <div class="text-[11px] text-slate-400">Pred. Conversion</div>
+                <div id="res-conv" class="text-xl font-extrabold text-amber-400 mt-0.5">--</div>
+                <div id="res-ctr" class="text-[11px] text-slate-400">CTR: --</div>
+              </div>
+              <div class="glass rounded-xl p-3.5">
+                <div class="text-[11px] text-slate-400">Ad Spend at Risk</div>
+                <div id="res-at-risk" class="text-xl font-extrabold text-rose-400 mt-0.5">--</div>
+                <div class="text-[11px] text-slate-400">Before fixing friction</div>
+              </div>
+              <div class="glass rounded-xl p-3.5 border-emerald-500/40">
+                <div class="text-[11px] text-emerald-300">After AI Rewrite</div>
+                <div id="res-opt-conv" class="text-xl font-extrabold text-emerald-400 mt-0.5">--</div>
+                <div id="res-saved" class="text-[11px] text-emerald-300">Saves ₹--</div>
+              </div>
+            </div>
+
+            <div class="glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-white text-sm">Live Bharat Buyer Swarm Reactions</h3>
+                <span id="res-ai-mode" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-teal-300"></span>
+              </div>
+              <div id="persona-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="glass rounded-2xl p-4 border-teal-500/30">
+              <div class="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-1.5">Self-Healing High-Trust Campaign Rewrite</div>
+              <p id="res-rewritten" class="text-sm text-slate-100 leading-relaxed bg-slate-900/90 p-3.5 rounded-xl border border-slate-800"></p>
+              <div id="res-poster-box" class="hidden mt-3 p-3 rounded-xl bg-blue-950/50 border border-blue-800/50 text-xs text-blue-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: A/B BATTLE MODE -->
+    <section id="tab-battle" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Campaign A vs Campaign B — Pre-Launch Battle Mode</h2>
+        <p class="text-sm text-slate-400">Pit two ad drafts head-to-head through the ML TFI Predictor before allocating budget.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <div class="text-sm font-bold text-blue-400">Campaign A (Aggressive Discount Draft)</div>
+          <textarea id="ab-copy-a" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-white">HURRY!! Flat 70% OFF only today!!! Buy now before stock ends. DM for price!</textarea>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <label class="flex items-center gap-2"><input id="ab-cod-a" type="checkbox" /> COD Included</label>
+            <label class="flex items-center gap-2"><input id="ab-proof-a" type="checkbox" /> Social Proof</label>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <div class="text-sm font-bold text-teal-400">Campaign B (Trust-First Bharat Draft)</div>
+          <textarea id="ab-copy-b" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-white">Trusted by 1,500+ Tamil Nadu buyers! Clear price ₹1,499 with Cash on Delivery (COD) & 7-day easy return guarantee. WhatsApp for real product video!</textarea>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <label class="flex items-center gap-2"><input id="ab-cod-b" type="checkbox" checked /> COD Included</label>
+            <label class="flex items-center gap-2"><input id="ab-proof-b" type="checkbox" checked /> Social Proof</label>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="runABBattle()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-500 font-semibold text-sm text-white shadow-lg">
+        Fight Campaigns Now (₹50,000 Test Budget)
+      </button>
+
+      <div id="ab-result" class="hidden glass rounded-2xl p-6 space-y-4 border-emerald-500/40">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Battle Winner</div>
+            <div id="ab-winner" class="text-2xl font-extrabold text-white"></div>
+          </div>
+          <div id="ab-verdict" class="text-sm text-emerald-300 bg-emerald-950/60 border border-emerald-700/40 px-4 py-2 rounded-xl"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800" id="ab-card-a"></div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800" id="ab-card-b"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LEADS & VERNACULAR FOLLOW-UP AI -->
+    <section id="tab-leads" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Intelligent Lead Scoring & Vernacular Follow-Up Studio</h2>
+        <p class="text-sm text-slate-400">Paste any messy Tanglish/Hinglish/English WhatsApp inquiry to detect hidden objections and auto-generate a recovery message.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <form id="lead-form" class="glass rounded-2xl p-5 lg:col-span-5 space-y-3">
+          <div class="font-semibold text-sm text-white">Live Lead & Objection Analyzer</div>
+          <div class="grid grid-cols-2 gap-3">
+            <input name="name" placeholder="Lead Name" value="Senthil Nathan" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" required />
+            <input name="phone" placeholder="WhatsApp Number" value="919842199888" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <input name="deal_value_inr" type="number" value="6500" placeholder="Deal ₹" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <input name="response_delay_hrs" type="number" step="0.5" value="12" placeholder="Delay hrs" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <select name="language" class="bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-sm text-white">
+              <option>Tanglish</option>
+              <option>Hinglish</option>
+              <option>English</option>
+            </select>
+          </div>
+          <textarea name="chat_snippet" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-white">Bro rate konjam adhigama irukku, online la scam illa nu proof irukka?</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 font-semibold text-sm text-white">
+            Analyze Objection & Score Lead (ML)
+          </button>
+
+          <div id="lead-kit-box" class="hidden mt-3 p-4 rounded-xl bg-slate-900 border border-teal-500/40 space-y-2.5 text-sm">
+            <div class="flex items-center justify-between">
+              <span id="kit-obj" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300"></span>
+              <span id="kit-score" class="font-bold text-teal-400"></span>
+            </div>
+            <p id="kit-msg" class="text-xs text-slate-200 leading-relaxed"></p>
+            <a id="kit-wa" href="#" target="_blank" class="inline-block px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">
+              Open in WhatsApp (wa.me) →
+            </a>
+          </div>
+        </form>
+
+        <div class="glass rounded-2xl p-5 lg:col-span-7 overflow-x-auto">
+          <h3 class="font-semibold text-white mb-3 text-sm">Ghosted & Active Indian SMB Leads Pipeline</h3>
+          <table class="w-full text-xs text-left text-slate-300">
+            <thead class="uppercase text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2 pr-3">Lead</th>
+                <th class="py-2 pr-3">Objection</th>
+                <th class="py-2 pr-3">Deal ₹</th>
+                <th class="py-2 pr-3">ML Score</th>
+                <th class="py-2">Action</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 7-DAY CONTENT PLANNER -->
+    <section id="tab-planner" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Objection-Driven 7-Day Social Media Content Planner</h2>
+          <p class="text-sm text-slate-400">Auto-schedules weekly posts & WhatsApp broadcasts engineered to dissolve your #1 buyer objection.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="plan-industry" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <option>D2C Apparel</option>
+            <option>EdTech & Coaching</option>
+            <option>Local Clinic</option>
+            <option>Real Estate</option>
+          </select>
+          <select id="plan-obj" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <option>Trust Deficit</option>
+            <option>Price Shock</option>
+            <option>COD Unavailable</option>
+            <option>Competitor Check</option>
+          </select>
+          <button onclick="loadContentPlan()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white">Generate 7-Day Plan</button>
+        </div>
+      </div>
+      <div id="calendar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 6: ML MODEL & TFI INSIGHTS -->
+    <section id="tab-ml" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Trained Scikit-Learn ML Models & Dataset Transparency</h2>
+        <p class="text-sm text-slate-400">Real held-out test metrics from our 2,700-row Indian SMB campaign and lead datasets.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="ml-cards"></div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="font-semibold text-white mb-3">Top Feature Drivers of Bharat Trust-Friction Index (TFI)</h3>
+        <canvas id="mlFeatureChart" height="100"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
