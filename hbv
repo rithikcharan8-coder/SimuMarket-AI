@@ -1,0 +1,43 @@
+Filename box-la exact-aa `ml/artifacts/model_metrics.json` nu type pannu — rendu folders-um automatic-aa create aayidum)*[span_5](start_span)[span_5](end_span)
+```json
+{
+  "campaign_dataset_rows": 1500,
+  "leads_dataset_rows": 1200,
+  "tfi_regressor": {
+    "algorithm": "GradientBoostingRegressor",
+    "r2_score": 0.909,
+    "mae": 3.75
+  },
+  "conversion_regressor": {
+    "algorithm": "GradientBoostingRegressor",
+    "r2_score": 0.8958,
+    "mae_pct": 0.46
+  },
+  "lead_classifier": {
+    "algorithm": "RandomForestClassifier",
+    "accuracy": 0.925,
+    "precision": 0.9412,
+    "recall": 0.9697,
+    "f1_score": 0.9552,
+    "roc_auc": 0.955
+  },
+  "top_tfi_features": [
+    ["has_cod", 0.2375],
+    ["has_urgency_spam", 0.1946],
+    ["has_social_proof", 0.1487],
+    ["discount_pct", 0.1301],
+    ["language_style_English", 0.0929],
+    ["has_clear_pricing", 0.0867],
+    ["copy_word_count", 0.0442],
+    ["target_tier_Tier-1 Metro", 0.0298]
+  ],
+  "top_lead_features": [
+    ["response_delay_hrs", 0.3762],
+    ["touchpoints", 0.2205],
+    ["vernacular_followup_sent", 0.0942],
+    ["deal_value_inr", 0.0589],
+    ["objection_type_Trust Deficit", 0.0391],
+    ["objection_type_No Objection", 0.0246],
+    ["objection_type_Price Shock", 0.0205],
+    ["objection_type_COD Unavailable", 0.0198]
+  ]
